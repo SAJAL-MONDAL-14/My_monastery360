@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monastery360 – Himalayan Monastery Journeys</title>
+  <meta name="description" content="Plan immersive journeys across Sikkim's sacred monasteries with interactive maps, curated trails, audio guides, and an AI travel companion." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-p5Q3Ydg0N6Y4ZCkxzgv2Fne5+5ZTCDJMmzNw2K6Jqq/RSB+BeIV/pY5Pja/qvpDMAYA9Yg3EjF6lI1xgXkJYtQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v7.5.0/ol.css" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              300: '#fdba74',
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+              800: '#9a3412',
+              900: '#7c2d12',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+          },
+          boxShadow: {
+            'brand-soft': '0 20px 45px rgba(15,23,42,0.12)',
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+</head>
+<body class="font-sans antialiased text-slate-900">
+  <header class="fixed inset-x-0 top-0 z-50">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="mt-6 flex items-center justify-between rounded-full bg-white/70 px-5 py-3 shadow-lg shadow-brand-soft backdrop-blur-xl">
+        <a href="index.html" class="flex items-center gap-2 text-lg font-semibold text-slate-900">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 via-brand-400 to-brand-300 text-slate-900 shadow-inner">
+            <i class="fa-solid fa-temple-buddhist"></i>
+          </span>
+          <span class="font-display text-xl tracking-tight">Monastery360</span>
+        </a>
+        <nav class="hidden items-center gap-8 text-sm font-medium text-slate-800 lg:flex">
+          <a href="#journeys"class="transition hover:text-orange-700 hover:scale-105 font-semibold">Journeys</a>
+          <a href="#map" class="transition hover:text-orange-700 hover:scale-105 font-semibold">Interactive Map</a>
+          <a href="monasteries.html" class="transition hover:text-orange-700 hover:scale-105 font-semibold">Monasteries</a>
+          <a href="audio-guide.html" class="transition hover:text-orange-700 hover:scale-105 font-semibold">Audio Guide</a>
+          <a href="tourism.html" class="transition hover:text-orange-700 hover:scale-105 font-semibold">Travel Services</a>
+        </nav>
+        <div class="hidden items-center gap-3 lg:flex">
+          <a href="audio-guide.html" class="rounded-full border-2 border-orange-300 px-5 py-2 text-sm font-semibold text-orange-800 transition hover:border-orange-500 hover:bg-orange-50 hover:scale-105">Listen to stories</a>
+          <a href="tourism.html" class="rounded-full bg-gradient-to-br from-orange-600 to-orange-500 px-5 py-2 text-sm font-semibold text-white shadow-lg transition hover:shadow-xl hover:scale-105">Plan a trip</a>
+        </div>
+        <button type="button" aria-label="Toggle navigation" data-nav-toggle class="flex h-11 w-11 items-center justify-center rounded-full border-2 border-orange-300 bg-white text-orange-700 shadow-lg lg:hidden hover:bg-orange-50 hover:scale-105 transition">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <div class="fixed inset-0 z-40 bg-slate-900/70 backdrop-blur" data-nav-panel data-open="false">
+      <div class="absolute inset-x-6 top-24 rounded-3xl bg-white/95 p-6 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-orange-200 pb-4">
+          <span class="font-display text-lg text-slate-900 font-bold">Explore Monastery360</span>
+          <button type="button" data-nav-close class="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 text-orange-700 hover:bg-orange-200 transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <nav class="mt-4 grid gap-3 text-base font-medium text-slate-800">
+          <a href="#journeys" class="rounded-2xl bg-orange-100 px-4 py-3 hover:bg-orange-200 transition font-bold text-orange-800 shadow-sm">Journeys & Stories</a>
+          <a href="#map" class="rounded-2xl bg-orange-100 px-4 py-3 hover:bg-orange-200 transition font-bold text-orange-800 shadow-sm">Interactive Map</a>
+          <a href="monasteries.html" class="rounded-2xl bg-orange-50 px-4 py-3 hover:bg-orange-100 transition font-semibold">Monastery Directory</a>
+          <a href="audio-guide.html" class="rounded-2xl bg-orange-50 px-4 py-3 hover:bg-orange-100 transition font-semibold">Audio Companion</a>
+          <a href="tourism.html" class="rounded-2xl bg-orange-50 px-4 py-3 hover:bg-orange-100 transition font-semibold">Trusted Travel Partners</a>
+        </nav>
+        <div class="mt-6 rounded-2xl bg-gradient-to-br from-orange-600 via-orange-500 to-orange-400 px-5 py-6 text-white">
+          <h3 class="font-display text-xl">Need a curated route?</h3>
+          <p class="mt-1 text-sm text-white/90">Ask our AI concierge or speak with a local expert to design a personal monastery trail.</p>
+          <div class="mt-4 flex gap-3">
+            <a href="tourism.html" class="flex-1 rounded-full bg-white/15 px-4 py-2 text-center text-sm font-semibold text-white backdrop-blur hover:bg-white/25 transition">
+              Connect with hosts
+            </a>
+            <a href="#chat" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-lg hover:bg-white/30 transition" data-nav-close>
+              <i class="fa-solid fa-message"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-32">
+    <section class="relative flex min-h-screen items-center overflow-hidden">
+      <div class="absolute inset-0 hero-overlay" style="background-image: url('images/img1.png'); background-size: cover; background-position: center;">
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
+      <div class="relative z-10 mx-auto flex max-w-6xl flex-col gap-10 px-6 py-24 text-white lg:flex-row lg:items-center">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm tracking-wide">
+            <span class="h-2 w-2 rounded-full bg-brand-400"></span>
+            Curated journeys through Sikkim
+          </div>
+          <h1 class="mt-6 font-display text-4xl leading-[1.15] sm:text-5xl lg:text-6xl">
+            Discover, preserve, and feel the living spirit of Sikkim's monasteries.
+          </h1>
+          <p class="mt-6 text-lg text-white/85">
+            Navigate sacred landscapes with immersive archives, interactive maps, tailored cultural itineraries, and a conversational guide designed for modern explorers.
+          </p>
+          <div class="mt-10 flex flex-wrap items-center gap-4">
+            <a href="monasteries.html" class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-lg shadow-slate-900/20 transition hover:-translate-y-0.5 hover:bg-slate-50">
+              Explore monastery atlas
+            </a>
+            <a href="#map" class="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10">
+              View immersive map
+            </a>
+          </div>
+          <div class="mt-10 hero-stats inline-flex items-center gap-5">
+            <div class="flex items-center gap-3">
+              <div>
+                <p class="text-sm uppercase tracking-[0.2em] text-white/70">Monasteries</p>
+                <p class="text-2xl font-semibold">60+</p>
+              </div>
+            </div>
+            <div class="h-10 w-px bg-white/30"></div>
+            <div>
+              <p class="text-sm uppercase tracking-[0.2em] text-white/70">Audio narratives</p>
+              <p class="text-2xl font-semibold">40 guides</p>
+            </div>
+            <div class="h-10 w-px bg-white/30"></div>
+            <div>
+              <p class="text-sm uppercase tracking-[0.2em] text-white/70">Local hosts</p>
+              <p class="text-2xl font-semibold">Trusted network</p>
+            </div>
+          </div>
+        </div>
+        <div class="backdrop-blur-card w-full max-w-md rounded-3xl border border-white/20 p-6 text-slate-900">
+          <h2 class="font-display text-2xl text-slate-900">
+            A modern sanctuary for mindful travellers
+          </h2>
+          <ul class="mt-5 space-y-4 text-sm text-slate-600">
+            <li class="flex items-start gap-3">
+              <span class="mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-brand-100 text-brand-700"><i class="fa-solid fa-map-location-dot"></i></span>
+              <span>Interactive cartography with satellite overlays and route planning support.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-brand-100 text-brand-700"><i class="fa-solid fa-headphones"></i></span>
+              <span>Immersive audio storytelling featuring monks, historians, and community elders.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-brand-100 text-brand-700"><i class="fa-solid fa-comments"></i></span>
+              <span>Ask Explora, our AI guide, for visiting tips, etiquette, and cultural insights in real time.</span>
+            </li>
+          </ul>
+          <div class="mt-8 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-500 p-5 text-white">
+            <p class="text-sm uppercase tracking-[0.2em] text-white/70">New</p>
+            <p class="mt-2 font-display text-xl">Weekend immersion itineraries</p>
+            <p class="mt-2 text-sm text-white/85">Tailored for mindful travellers with handpicked homestays, rituals, and hidden monastery trails.</p>
+            <a href="tourism.html" class="mt-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-5 py-2 text-sm font-semibold text-white">
+              Build my journey <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journeys" class="relative z-10 mx-auto max-w-6xl px-6 py-24">
+      <div class="flex flex-wrap items-center justify-between gap-6">
+        <div>
+          <div class="section-heading text-sm font-semibold uppercase tracking-[0.4em] text-brand-700">Curated experiences</div>
+          <h2 class="mt-6 font-display text-3xl text-slate-900 md:text-4xl">Design your monastery trail</h2>
+          <p class="mt-3 max-w-2xl text-slate-600">Blend serenity, culture, and community with tailored itineraries sourced from local custodians and cultural experts.</p>
+        </div>
+        <a href="monasteries.html" class="rounded-full border border-brand-200 px-5 py-2 text-sm font-semibold text-brand-800 transition hover:border-brand-400 hover:bg-brand-50">Browse monastery library</a>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <article class="glass-panel group relative overflow-hidden p-6">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-brand-500/90 to-brand-400/80 text-white">
+            <i class="fa-solid fa-sun"></i>
+          </div>
+          <h3 class="mt-6 font-display text-2xl text-slate-900">Sunrise rituals</h3>
+          <p class="mt-3 text-sm text-slate-600">Begin the day with dawn prayers, butter-lamp offerings, and tranquil meditation steps curated by monks.</p>
+          <div class="mt-6 flex items-center gap-2 text-sm font-semibold text-brand-700">
+            Learn more <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-500/0 to-brand-500/5 opacity-0 transition group-hover:opacity-100"></div>
+        </article>
+        <article class="glass-panel group relative overflow-hidden p-6">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-brand-500/90 to-brand-400/80 text-white">
+            <i class="fa-solid fa-route"></i>
+          </div>
+          <h3 class="mt-6 font-display text-2xl text-slate-900">Heritage circuits</h3>
+          <p class="mt-3 text-sm text-slate-600">Trace routes linking monasteries, villages, and sacred landscapes with field-tested travel logistics.</p>
+          <div class="mt-6 flex items-center gap-2 text-sm font-semibold text-brand-700">
+            Craft itinerary <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-500/0 to-brand-500/5 opacity-0 transition group-hover:opacity-100"></div>
+        </article>
+        <article class="glass-panel group relative overflow-hidden p-6">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-brand-500/90 to-brand-400/80 text-white">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+          </div>
+          <h3 class="mt-6 font-display text-2xl text-slate-900">Community stays</h3>
+          <p class="mt-3 text-sm text-slate-600">Live with local families, learn monastery etiquette, and support preservation-led livelihoods.</p>
+          <div class="mt-6 flex items-center gap-2 text-sm font-semibold text-brand-700">
+            Meet hosts <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-500/0 to-brand-500/5 opacity-0 transition group-hover:opacity-100"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="map" class="relative bg-white/70 py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="md:flex md:items-center md:justify-between">
+          <div class="max-w-2xl">
+            <div class="section-heading text-sm font-semibold uppercase tracking-[0.4em] text-brand-700">Interactive Atlas</div>
+            <h2 class="mt-6 font-display text-3xl text-slate-900 md:text-4xl">Navigate the monastery constellation</h2>
+            <p class="mt-3 text-slate-600">Discover location insights, accessibility data, and cultural highlights. Select any monastery to jump into its dedicated guide.</p>
+          </div>
+          <a href="monasteries.html" class="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-soft transition hover:bg-brand-700 md:mt-0">
+            Open the full atlas <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="map-shell mt-10">
+          <div class="map-overlay hidden md:block">
+            <p class="text-sm font-semibold text-slate-600">Tip</p>
+            <p class="mt-1 text-sm text-slate-500">Click a monastery pin for quick info. Use the scroll wheel or pinch to zoom.</p>
+          </div>
+          <div id="monasteryMap"></div>
+          <div id="mapPopup" class="map-popup" style="display:none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative mx-auto max-w-6xl px-6 py-24">
+      <div class="grid gap-10 lg:grid-cols-2">
+        <div class="glass-panel p-8">
+          <div class="badge-gradient inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.35em] text-brand-700">Immersive Toolkit</div>
+          <h2 class="mt-6 font-display text-3xl text-slate-900">Everything you need for mindful exploration</h2>
+          <div class="mt-8 space-y-6 text-sm text-slate-600">
+            <div class="flex gap-4 rounded-2xl bg-white/70 p-5 shadow-sm">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-brand-600"><i class="fa-solid fa-vr-cardboard"></i></span>
+              <div>
+                <h3 class="font-semibold text-slate-900">360° monastery walkthroughs</h3>
+                <p class="mt-1 text-slate-600">Step inside sanctums with annotated visuals, art references, and ritual guides.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 rounded-2xl bg-white/70 p-5 shadow-sm">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-brand-600"><i class="fa-solid fa-calendar-day"></i></span>
+              <div>
+                <h3 class="font-semibold text-slate-900">Festival & event calendar</h3>
+                <p class="mt-1 text-slate-600">Track major pujas, cham dances, and seasonal pilgrimages with visiting advice.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 rounded-2xl bg-white/70 p-5 shadow-sm">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-brand-600"><i class="fa-solid fa-language"></i></span>
+              <div>
+                <h3 class="font-semibold text-slate-900">Language & etiquette notes</h3>
+                <p class="mt-1 text-slate-600">Access contextual greetings, offering traditions, and cultural do's and don'ts.</p>
+              </div>
+            </div>
+          </div>
+          <a href="audio-guide.html" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand-700">
+            Try the audio companion <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="glass-panel p-8">
+          <h2 class="font-display text-3xl text-slate-900">Voices from the trail</h2>
+          <div class="mt-6 space-y-6">
+            <blockquote class="rounded-3xl bg-white/90 p-6 text-slate-600 shadow-sm">
+              <p>“Monastery360 helped us uncover quiet hermitages and plan respectful visits. The AI guide translated local legends into stories we carried home.”</p>
+              <footer class="mt-4 text-sm font-semibold text-slate-900">— Priya & Raghav, cultural photographers</footer>
+            </blockquote>
+            <blockquote class="rounded-3xl bg-white/90 p-6 text-slate-600 shadow-sm">
+              <p>“The layered maps and festival planner kept our travel light yet meaningful. Every recommendation came with the warmth of local insight.”</p>
+              <footer class="mt-4 text-sm font-semibold text-slate-900">— Tenzing, mountain guide</footer>
+            </blockquote>
+          </div>
+          <div class="mt-8 rounded-3xl bg-gradient-to-br from-orange-600 via-orange-500 to-orange-400 p-6 text-white shadow-lg">
+            <h3 class="font-display text-2xl">Ready for your awakening journey?</h3>
+            <p class="mt-2 text-sm text-white/85">Receive curated routes, cultural briefings, and seasonal highlights twice a month.</p>
+            <form class="mt-4 flex flex-col gap-3 sm:flex-row">
+              <input type="email" required placeholder="Email address" class="w-full rounded-full border border-white/30 bg-white/15 px-4 py-3 text-sm text-white placeholder-white/70 focus:border-white focus:outline-none focus:ring-2 focus:ring-white/40" />
+                <button class="rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-slate-900/20 hover:bg-blue-700 transition">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-950 py-12 text-white">
+    <div class="mx-auto flex max-w-6xl flex-col gap-10 px-6 md:flex-row md:justify-between">
+      <div>
+        <div class="flex items-center gap-3 text-lg font-semibold">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white">
+            <i class="fa-solid fa-temple-buddhist"></i>
+          </span>
+          <span class="font-display text-2xl">Monastery360</span>
+        </div>
+        <p class="mt-4 max-w-md text-sm text-white/70">A digital pilgrimage companion preserving Himalayan wisdom while empowering travellers and local custodians.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-8 text-sm">
+        <div>
+          <p class="font-semibold uppercase tracking-[0.3em] text-white/50">Explore</p>
+          <ul class="mt-3 space-y-2 text-white/70">
+            <li><a href="monasteries.html" class="hover:text-white">Monastery atlas</a></li>
+            <li><a href="audio-guide.html" class="hover:text-white">Audio guide</a></li>
+            <li><a href="tourism.html" class="hover:text-white">Travel services</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold uppercase tracking-[0.3em] text-white/50">Connect</p>
+          <ul class="mt-3 space-y-2 text-white/70">
+            <li><a href="#chat" class="hover:text-white">AI concierge</a></li>
+            <li><a href="mailto:hello@monastery360.com" class="hover:text-white">hello@monastery360.com</a></li>
+            <li class="text-white/60">© <span data-year></span> Monastery360</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="chat" data-monastery-chatbot class="monastery-chatbot fixed bottom-6 right-6 z-[60]">
+    
+    <div data-chatbot-window data-open="false" class="mt-4 w-[22rem] overflow-hidden rounded-3xl bg-white/95 shadow-2xl backdrop-blur">
+      <div class="bg-gradient-to-br from-brand-600 to-brand-500 px-5 py-4 text-white">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-xl">
+            <i class="fa-solid fa-temple-buddhist"></i>
+          </div>
+          <div>
+            <h3 class="font-display text-lg leading-tight">Explora</h3>
+            <p class="text-xs uppercase tracking-[0.35em] text-white/70">Monastery guide</p>
+          </div>
+          <button type="button" data-chatbot-close class="ml-auto flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition hover:bg-white/20">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="flex max-h-[28rem] min-h-[24rem] flex-col bg-white/90">
+        <div data-chatbot-messages class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+          <div class="flex gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900/80 text-white">
+              <i class="fa-solid fa-temple-buddhist"></i>
+            </div>
+            <div class="max-w-[75%] rounded-2xl rounded-bl-sm bg-white/90 px-4 py-3 text-sm text-slate-700 shadow">
+              Namaste! Ask me about routes, etiquette, or festival timings for any Sikkim monastery.
+            </div>
+          </div>
+        </div>
+        <div data-chatbot-typing class="hidden items-center gap-2 px-5 text-sm text-slate-400">
+          <span class="flex h-2 w-2 animate-bounce rounded-full bg-brand-400"></span>
+          <span class="flex h-2 w-2 animate-bounce rounded-full bg-brand-400" style="animation-delay: 0.1s"></span>
+          <span class="flex h-2 w-2 animate-bounce rounded-full bg-brand-400" style="animation-delay: 0.2s"></span>
+        </div>
+        <div class="border-t border-slate-200 bg-white/95 px-5 py-3">
+          <div class="flex flex-wrap gap-2 pb-3">
+            <button type="button" data-chatbot-suggestion data-value="Suggest a one-day monastery trail" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">One-day trail</button>
+            <button type="button" data-chatbot-suggestion data-value="What are the major monastery festivals this month?" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">Festival calendar</button>
+            <button type="button" data-chatbot-suggestion data-value="How do I travel respectfully inside a monastery?" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">Etiquette tips</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <input data-chatbot-input type="text" placeholder="Ask Explora..." class="flex-1 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+            <button data-chatbot-send type="button" class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-brand-500 text-white shadow-lg">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ol@v7.5.0/dist/ol.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/universal-chatbot.js"></script>
+  <script>
+    const MONASTERIES = [
+      { name: "Rumtek Dharma Chakra Centre", coords: [88.5614622, 27.2886861] },
+      { name: "Mamring Monastery", coords: [88.3101201, 27.277364] },
+      { name: "Enchey Monastery", coords: [88.6191659, 27.3359368] },
+      { name: "Burtuk Monastery", coords: [88.6158468, 27.3539598] },
+      { name: "Do Drul Chorten", coords: [88.6048366, 27.3128415] },
+      { name: "Decchen Cholling Gumpa", coords: [88.608536, 27.338795] },
+      { name: "Bermiok Tokal Monastery", coords: [88.4690827, 27.2287152] },
+      { name: "Tashiding Monastery", coords: [88.2978746, 27.3089308] },
+      { name: "Sinon Monastery", coords: [88.2900301, 27.3423753] },
+      { name: "Kartok Monastery", coords: [88.588005, 27.2407996] },
+      { name: "Sanghak Choeling Monastery", coords: [88.2216867, 27.2977517] },
+      { name: "Pema Choling Monastery", coords: [88.5310593, 27.1757119] },
+      { name: "Ranka Monastery", coords: [88.5790387, 27.3311957] },
+      { name: "Lingdum Zurmang Kagyu", coords: [88.5805594, 27.3307583] },
+      { name: "Rinchenpong Monastery", coords: [88.2684733, 27.2354672] },
+      { name: "Rinchen Choling Tamu Monastery", coords: [88.2708814, 27.2432459] },
+      { name: "Pemayangtse Monastery", coords: [88.2515852, 27.3052201] },
+      { name: "Okhrey Monastery", coords: [88.1019019, 27.149513] },
+      { name: "Khecheopalri Monastery", coords: [88.1882768, 27.349221] },
+      { name: "Hung hri Monastery", coords: [88.2535011, 27.3523006] },
+      { name: "Dubdi Buddhist Monastery", coords: [88.2299922, 27.3665529] },
+      { name: "Dodak Buddhist Monastery", coords: [88.1715435, 27.1718352] },
+      { name: "Tendong Gumpa", coords: [88.4079885, 27.2061039] },
+      { name: "Chang Chu Monastery", coords: [88.4032499, 27.2959417] },
+      { name: "Serdup Choling Monastery", coords: [88.3547474, 27.161498] },
+      { name: "Sharchhog Bayphug", coords: [88.385782, 27.2763652] },
+      { name: "Ralang New Monastery", coords: [88.3352477, 27.3284964] },
+      { name: "Ravangla Monastery", coords: [88.518887, 28.240229] },
+      { name: "Ngadak Thupten Shedup", coords: [88.3706278, 27.1732407] },
+      { name: "Norbu Yangdup Choling", coords: [88.3773796, 27.2345473] },
+      { name: "Phagyal Monastery", coords: [88.4592622, 27.37048] },
+      { name: "Kewzing Monastery", coords: [88.3227697, 27.2842636] },
+      { name: "Doling Monastery", coords: [88.3449117, 27.287967] },
+      { name: "Norbugang Throne", coords: [88.2173761, 27.3694863] },
+      { name: "Bon Monastery", coords: [88.3343804, 27.278643] },
+      { name: "Chawayng Ani Monastery", coords: [88.5122178, 27.5329718] },
+      { name: "Tholung Monastery", coords: [88.4615734, 27.636972] },
+      { name: "Tingvong Monastery", coords: [88.4767615, 27.5568019] },
+      { name: "Tashi Gyan Palden", coords: [88.4127344, 27.2866497] },
+      { name: "Ringhem Monastery", coords: [88.5462414, 27.4953153] },
+      { name: "Phodong Monastery", coords: [88.5838205, 27.4128715] },
+      { name: "Phensang Monastery", coords: [88.6101296, 27.420723] },
+      { name: "Lingthem Rikzing Monastery", coords: [88.5011052, 27.5230064] },
+      { name: "Lachung Monastery", coords: [88.7487553, 27.6886827] },
+      { name: "Lachen Monastery", coords: [88.5577391, 27.7166667] },
+      { name: "Labrang Monastery", coords: [88.5794589, 27.4180001] },
+      { name: "Kabi Monastery", coords: [88.6099182, 27.4007368] },
+      { name: "Hee Gyathang Monastery", coords: [88.501073, 27.4758646] },
+      { name: "Simik Monastery", coords: [88.4718882, 27.2873094] },
+      { name: "Rhenock Monastery", coords: [88.6779745, 27.1842602] },
+      { name: "Tsuglakhang Monastery", coords: [88.6147222, 27.3261111] },
+      { name: "Gonjang Monastery", coords: [88.6132007, 27.3690385] },
+      { name: "Singtam Monastery", coords: [88.5035101, 27.2341097] },
+      { name: "Mintokgang Monastery", coords: [88.6176397, 27.3332951] },
+      { name: "Pabyuik Monastery", coords: [88.6279545, 27.2993719] },
+      { name: "Old Rumtek Monastery", coords: [88.563264, 27.2846735] }
+    ];
+
+
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const mapElement = document.getElementById('monasteryMap');
+      const popupElement = document.getElementById('mapPopup');
+
+      if (!mapElement) return;
+
+      const vectorSource = new ol.source.Vector({
+        features: MONASTERIES.map(monastery => new ol.Feature({
+          geometry: new ol.geom.Point(ol.proj.fromLonLat(monastery.coords)),
+          name: monastery.name
+        }))
+      });
+
+      const map = new ol.Map({
+        target: mapElement,
+        layers: [
+          new ol.layer.Tile({
+            source: new ol.source.OSM()
+          }),
+          new ol.layer.Vector({
+            source: vectorSource,
+            style: new ol.style.Style({
+              image: new ol.style.Icon({
+                src: 'https://cdn-icons-png.flaticon.com/512/3820/3820159.png',
+                scale: 0.06
+              })
+            })
+          })
+        ],
+        view: new ol.View({
+          center: ol.proj.fromLonLat([88.5614622, 27.2886861]),
+          zoom: 8.7,
+          minZoom: 7,
+          maxZoom: 13
+        })
+      });
+
+      const overlay = new ol.Overlay({
+        element: popupElement,
+        offset: [0, -15],
+        positioning: 'bottom-center'
+      });
+      map.addOverlay(overlay);
+
+      map.on('pointermove', () => {
+        if (popupElement) {
+          popupElement.style.display = 'none';
+        }
+      });
+
+      map.on('singleclick', (event) => {
+        let featureFound = null;
+        map.forEachFeatureAtPixel(event.pixel, (feature) => {
+          if (!featureFound) {
+            featureFound = feature;
+          }
+        });
+
+        if (featureFound) {
+          const coordinates = featureFound.getGeometry().getCoordinates();
+          const name = featureFound.get('name');
+          const link = `monasteries.html?q=${encodeURIComponent(name)}`;
+          if (popupElement) {
+            popupElement.style.display = 'block';
+            popupElement.innerHTML = `<div class="text-sm text-slate-700">${name}</div><a class="mt-2 inline-flex items-center gap-2 text-xs font-semibold text-brand-700" href="${link}">Search in atlas <i class='fa-solid fa-arrow-right'></i></a>`;
+          }
+          overlay.setPosition(coordinates);
+        } else if (popupElement) {
+          popupElement.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
